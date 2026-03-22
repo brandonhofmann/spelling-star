@@ -55,9 +55,12 @@ async function init() {
   navigate();
 }
 
-// Check for service worker updates
+// Register service worker and check for updates
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').then(reg => {
+    // Only show update banner for actual updates, not first install
+    if (!navigator.serviceWorker.controller) return; // First install — no existing worker
+
     reg.addEventListener('updatefound', () => {
       const newWorker = reg.installing;
       newWorker.addEventListener('statechange', () => {
