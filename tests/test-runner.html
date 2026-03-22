@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Spelling Star Tests</title>
+  <style>
+    body { background: #1a0533; color: #f8f8f2; font-family: monospace; padding: 20px; font-size: 14px; }
+    h1 { color: #bd93f9; }
+    #test-output { white-space: pre-wrap; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <h1>Spelling Star Tests</h1>
+  <div id="test-output"></div>
+  <script type="module">
+    import { summary } from './test-helpers.js';
+    import './db.test.js';
+    import './rewards.test.js';
+    import './parent.test.js';
+    import './jumble.test.js';
+    import './lostletters.test.js';
+    import './wordsearch.test.js';
+    // Call summary once after all tests settle
+    setTimeout(() => summary(), 3000);
+</script>
+</body>
+</html>
