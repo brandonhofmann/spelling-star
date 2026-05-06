@@ -18,18 +18,17 @@ const ENCOURAGEMENTS = [
  * display has uppercase letters and null for blanks.
  */
 export function removeLetter(word, count) {
-  const maxBlanks = Math.floor(word.length / 2);
+  // Only letters are blankable — apostrophes always stay visible.
+  const letterPositions = word.split('').map((c, i) => ({ c, i })).filter(x => /[a-zA-Z]/.test(x.c)).map(x => x.i);
+  const maxBlanks = Math.floor(letterPositions.length / 2);
   const actualCount = Math.min(count, maxBlanks);
 
-  const positions = [];
-  const allPositions = word.split('').map((_, i) => i);
-
-  // Shuffle positions and pick `actualCount`
-  for (let i = allPositions.length - 1; i > 0; i--) {
+  // Shuffle letter positions and pick `actualCount`
+  for (let i = letterPositions.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [allPositions[i], allPositions[j]] = [allPositions[j], allPositions[i]];
+    [letterPositions[i], letterPositions[j]] = [letterPositions[j], letterPositions[i]];
   }
-  positions.push(...allPositions.slice(0, actualCount));
+  const positions = letterPositions.slice(0, actualCount);
 
   const upper = word.toUpperCase();
   const display = upper.split('').map((letter, i) =>

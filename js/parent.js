@@ -6,7 +6,7 @@ import { setMuted } from './audio.js';
 export function parseWordInput(input) {
   return input
     .split(/[\n,]+/)
-    .map(w => w.trim().toLowerCase())
+    .map(w => w.trim().toLowerCase().replace(/[‘’]/g, "'"))
     .filter(w => w.length > 0);
 }
 
@@ -20,8 +20,8 @@ export function validateWords(words) {
       errors.push(`"${w}" is too long (max 12 characters).`);
       break;
     }
-    if (!/^[a-z]+$/.test(w)) {
-      errors.push(`"${w}" has invalid characters — letters only.`);
+    if (!/^[a-z]+('[a-z]+)*$/.test(w)) {
+      errors.push(`"${w}" has invalid characters — letters and apostrophes only.`);
       break;
     }
   }
@@ -189,8 +189,8 @@ function renderWordsTab(container, db, wordSet) {
   container.innerHTML = `
     <div class="parent-section">
       <h3>${wordSet ? 'Current Words' : 'Add Words'}</h3>
-      <p class="parent-hint">Enter 3-20 words, one per line or comma-separated.</p>
-      <textarea class="parent-textarea" id="word-input" rows="8" placeholder="cat&#10;dog&#10;fish">${currentWords}</textarea>
+      <p class="parent-hint">Enter 3-20 words, one per line or comma-separated. Apostrophes OK (what's, don't).</p>
+      <textarea class="parent-textarea" id="word-input" rows="8" placeholder="cat&#10;dog&#10;what's">${currentWords}</textarea>
       <p class="parent-error" id="word-error"></p>
       <div class="parent-actions">
         ${wordSet

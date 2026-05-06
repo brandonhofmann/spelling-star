@@ -32,7 +32,7 @@ export async function render(root, db) {
     renderGame();
 
     function renderGame() {
-      const revealed = word.split('').map(c => guessed.has(c) ? c : '_');
+      const revealed = word.split('').map(c => /[A-Z]/.test(c) ? (guessed.has(c) ? c : '_') : c);
       const won = !revealed.includes('_');
       const lost = wrongCount >= MAX_WRONG;
       const expression = lost ? 'sad' : won ? 'excited' : wrongCount > 3 ? 'encouraging' : 'happy';
