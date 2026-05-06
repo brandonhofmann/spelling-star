@@ -57,6 +57,24 @@ test('validateWords: rejects non-letter characters', () => {
   assert(result.errors[0].includes('letter'));
 });
 
+test('validateWords: accepts apostrophes in words', () => {
+  const result = validateWords(["what's", "don't", "i'm"]);
+  assertEqual(result.valid, true);
+  assertEqual(result.errors.length, 0);
+});
+
+test('validateWords: rejects leading or trailing apostrophe', () => {
+  const result = validateWords(['cat', "'dog", 'fish']);
+  assertEqual(result.valid, false);
+  assert(result.errors[0].includes('apostrophe') || result.errors[0].includes('letter'));
+});
+
+test('parseWordInput: normalizes curly apostrophes', () => {
+  const result = parseWordInput("what’s, don‘t");
+  assertEqual(result[0], "what's");
+  assertEqual(result[1], "don't");
+});
+
 test('validateWords: rejects duplicates', () => {
   const result = validateWords(['cat', 'dog', 'cat']);
   assertEqual(result.valid, false);

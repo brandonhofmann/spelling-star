@@ -76,12 +76,20 @@ export async function render(root, db) {
           onTap: (letter) => {
             playTap();
             typed += letter;
+            // Auto-insert apostrophe(s) at the next position
+            while (typed.length < word.length && word[typed.length] === "'") {
+              typed += "'";
+            }
             renderGame();
           },
         });
 
         document.getElementById('backspace-btn')?.addEventListener('click', () => {
           typed = typed.slice(0, -1);
+          // Also strip auto-inserted trailing apostrophe(s)
+          while (typed.length > 0 && typed.endsWith("'")) {
+            typed = typed.slice(0, -1);
+          }
           renderGame();
         });
 

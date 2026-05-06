@@ -1,4 +1,4 @@
-const CACHE_VERSION = '2026-03-22-v1';
+const CACHE_VERSION = '2026-05-06-apostrophe';
 const CACHE_NAME = 'spelling-star-' + CACHE_VERSION;
 const ASSETS = [
   './',

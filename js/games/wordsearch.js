@@ -20,6 +20,11 @@ export function generateGrid(words) {
   const skippedWords = [];
 
   for (const word of words) {
+    // Apostrophe words can't fit in a letter grid — auto-found.
+    if (word.includes("'")) {
+      skippedWords.push(word);
+      continue;
+    }
     const upper = word.toUpperCase();
     let placed = false;
 
